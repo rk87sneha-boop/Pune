@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESIC Pune Healthcare Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo-placeholder">
+                        <div class="logo-icon">ESIC</div>
+                    </div>
+                    <div class="header-title">
+                        <h1>ESIC Pune Healthcare Dashboard</h1>
+                        <p>Comprehensive Healthcare Monitoring System</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn--outline theme-toggle" id="themeToggle">
+                        <span id="themeIcon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="dashboard-nav">
+        <div class="container">
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="overview">Overview</button>
+                <button class="nav-tab" data-tab="analysis">Analysis</button>
+                <button class="nav-tab" data-tab="directory">Facility Directory</button>
+                <button class="nav-tab" data-tab="performance">Performance Analytics</button>
+                <button class="nav-tab" data-tab="referrals">Referral Analysis</button>
+                <button class="nav-tab" data-tab="alerts">Alerts & Notifications</button>
+                <button class="nav-tab" data-tab="outreach">Outreach</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Global Filter Bar -->
+    <div class="global-filters">
+        <div class="container">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="citySelect">City:</label>
+                    <select id="citySelect" class="form-control">
+                        <option value="pune">Pune</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="facilityTypeSelect">Facility Type:</label>
+                    <select id="facilityTypeSelect" class="form-control">
+                        <option value="all">All Types</option>
+                        <option value="dispensary">Dispensary</option>
+                        <option value="hospital">Hospital</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="facilitySelect">Facility:</label>
+                    <select id="facilitySelect" class="form-control">
+                        <option value="all">All Facilities</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="timePeriodSelect">Time Period:</label>
+                    <select id="timePeriodSelect" class="form-control">
+                        <option value="monthly" selected>Monthly</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="daily">Daily</option>
+                        <option value="quarterly">Quarterly</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="startDate">Start Date:</label>
+                    <input type="date" id="startDate" class="form-control" value="2025-04-01">
+                </div>
+                <div class="filter-group">
+                    <label for="endDate">End Date:</label>
+                    <input type="date" id="endDate" class="form-control" value="2025-08-31">
+                </div>
+                <div class="filter-group">
+                    <button id="applyFilters" class="btn btn--primary apply-button">
+                        🔄 Apply Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="overview">
+                
+                <!-- Network Overview Dashboard Section -->
+                <section class="overview-kpis">
+                    <h2 class="section-title">Network Overview Dashboard</h2>
+                    <div class="kpi-grid">
+                        <!-- Row 1 -->
+                        <div class="kpi-card" id="kpiFootfall">
+                            <div class="kpi-header">
+                                <h3>Patients Footfall</h3>
+                                <div class="kpi-icon">🏥</div>
+                            </div>
+                            <div class="kpi-value" id="footfallValue">122,421</div>
+                            <div class="kpi-trend positive" id="footfallTrend">+5.2% from last period</div>
+                        </div>
+                        
+                        <div class="kpi-card" id="kpiRegistrations">
+                            <div class="kpi-header">
+                                <h3>New Registrations</h3>
+                                <div class="kpi-icon">📄</div>
+                            </div>
+                            <div class="kpi-value" id="registrationsValue">29,994</div>
+                            <div class="kpi-trend positive" id="registrationsTrend">+3.8% from last period</div>
+                        </div>
+                        
+                        <div class="kpi-card" id="kpiCheckins">
+                            <div class="kpi-header">
+                                <h3>Total Check-ins</h3>
+                                <div class="kpi-icon">✅</div>
+                            </div>
+                            <div class="kpi-value" id="checkinsValue">94,825</div>
+                            <div class="kpi-trend positive" id="checkinsTrend">+4.1% from last period</div>
+                        </div>
+                        
+                        <!-- Row 2 -->
+                        <div class="kpi-card" id="kpiPrescriptions">
+                            <div class="kpi-header">
+                                <h3>Total Prescriptions</h3>
+                                <div class="kpi-icon">📜</div>
+                            </div>
+                            <div class="kpi-value" id="prescriptionsValue">70,175</div>
+                            <div class="kpi-trend positive" id="prescriptionsTrend">+6.7% from last period</div>
+                        </div>
+                        
+                        <div class="kpi-card" id="kpiReferrals">
+                            <div class="kpi-header">
+                                <h3>Total Referrals</h3>
+                                <div class="kpi-icon">🔄</div>
+                            </div>
+                            <div class="kpi-value" id="referralsValue">5,402</div>
+                            <div class="kpi-trend neutral" id="referralsTrend">-2.1% from last period</div>
+                        </div>
+                        
+                        <div class="kpi-card" id="kpiCertificates">
+                            <div class="kpi-header">
+                                <h3>Total Certificates</h3>
+                                <div class="kpi-icon">🏆</div>
+                            </div>
+                            <div class="kpi-value" id="certificatesValue">1,078</div>
+                            <div class="kpi-trend positive" id="certificatesTrend">+1.9% from last period</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Performance Trends Section -->
+                <section class="performance-trends">
+                    <h2 class="section-title">Network Monthly Performance Trends Across ESIC Pune Healthcare Network</h2>
+                    <div class="chart-container">
+                        <canvas id="performanceTrendsChart"></canvas>
+                    </div>
+                </section>
+                
+                <!-- Month-wise Data Table -->
+                <section class="monthly-data">
+                    <div class="section-header">
+                        <h2 class="section-title">Month-wise Data Breakdown</h2>
+                        <button class="btn btn--outline export-btn" id="exportMonthlyData">
+                            📊 Export CSV
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="monthlyDataTable">
+                            <thead>
+                                <tr>
+                                    <th>Month</th>
+                                    <th>Footfall</th>
+                                    <th>New Registrations</th>
+                                    <th>Check-ins</th>
+                                    <th>Prescriptions</th>
+                                    <th>Referrals</th>
+                                    <th>Certificates</th>
+                                </tr>
+                            </thead>
+                            <tbody id="monthlyDataBody">
+                                <!-- Data populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Conditional Hospital Department Section -->
+                <section class="hospital-departments" id="hospitalDepartments" style="display: none;">
+                    <h2 class="section-title">Department Utilization (Dhanwantari Hospital)</h2>
+                    <div class="departments-grid">
+                        <div class="department-card">
+                            <h4>General Medicine</h4>
+                            <div class="department-stats">
+                                <span class="stat-item">Check-ins: <strong>3,558</strong></span>
+                                <span class="stat-item">Prescriptions: <strong>243</strong></span>
+                                <span class="stat-item">Interventions: <strong>210</strong></span>
+                            </div>
+                        </div>
+                        <div class="department-card">
+                            <h4>Orthopaedics</h4>
+                            <div class="department-stats">
+                                <span class="stat-item">Check-ins: <strong>2,376</strong></span>
+                                <span class="stat-item">Prescriptions: <strong>87</strong></span>
+                                <span class="stat-item">Interventions: <strong>44</strong></span>
+                            </div>
+                        </div>
+                        <div class="department-card">
+                            <h4>ENT</h4>
+                            <div class="department-stats">
+                                <span class="stat-item">Check-ins: <strong>365</strong></span>
+                                <span class="stat-item">Prescriptions: <strong>22</strong></span>
+                                <span class="stat-item">Interventions: <strong>11</strong></span>
+                            </div>
+                        </div>
+                        <div class="department-card">
+                            <h4>Eye (Ophthalmology)</h4>
+                            <div class="department-stats">
+                                <span class="stat-item">Check-ins: <strong>518</strong></span>
+                                <span class="stat-item">Prescriptions: <strong>0</strong></span>
+                                <span class="stat-item">Interventions: <strong>0</strong></span>
+                            </div>
+                        </div>
+                        <div class="department-card">
+                            <h4>Gynaecology</h4>
+                            <div class="department-stats">
+                                <span class="stat-item">Check-ins: <strong>393</strong></span>
+                                <span class="stat-item">Prescriptions: <strong>29</strong></span>
+                                <span class="stat-item">Interventions: <strong>25</strong></span>
+                            </div>
+                        </div>
+                        <div class="department-card">
+                            <h4>Paediatrics</h4>
+                            <div class="department-stats">
+                                <span class="stat-item">Check-ins: <strong>262</strong></span>
+                                <span class="stat-item">Prescriptions: <strong>2</strong></span>
+                                <span class="stat-item">Interventions: <strong>0</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+            
+            <!-- Analysis Tab -->
+            <div class="tab-content" id="analysis">
+                <section class="analysis-section">
+                    <h2 class="section-title">Comparative Facility Analysis</h2>
+                    <div class="analysis-grid">
+                        <div class="analysis-card">
+                            <h3>Performance Comparison</h3>
+                            <p>Select facilities to compare performance metrics side by side.</p>
+                            <div class="comparison-selectors">
+                                <select class="form-control" id="compareA">
+                                    <option>Select Facility A</option>
+                                </select>
+                                <select class="form-control" id="compareB">
+                                    <option>Select Facility B</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="analysis-card">
+                            <h3>Trend Analysis</h3>
+                            <p>Monthly performance trends for selected facilities.</p>
+                            <canvas id="trendAnalysisChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Facility Directory Tab -->
+            <div class="tab-content" id="directory">
+                <section class="directory-section">
+                    <h2 class="section-title">Facility Directory</h2>
+                    <div class="directory-search">
+                        <input type="text" class="form-control" id="directorySearch" placeholder="Search facilities...">
+                    </div>
+                    <div class="directory-grid" id="directoryGrid">
+                        <!-- Facility cards populated by JavaScript -->
+                    </div>
+                    <div class="methodology-section">
+                        <h3>Efficiency Calculation Methodology</h3>
+                        <p><strong>Performance Score = (Footfall Weight × 40%) + (Prescription Efficiency × 50%) + (Service Diversity × 10%)</strong></p>
+                        <ul>
+                            <li>Patient Footfall Utilization (40% weightage)</li>
+                            <li>Prescription Fulfillment Efficiency (50% weightage)</li>
+                            <li>Service Diversity and Certificate Processing (10% weightage)</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Performance Analytics Tab -->
+            <div class="tab-content" id="performance">
+                <section class="performance-section">
+                    <h2 class="section-title">Performance Analytics</h2>
+                    
+                    <div class="performance-rankings">
+                        <div class="ranking-section">
+                            <h3>Top 5 Performers</h3>
+                            <div class="ranking-table" id="topPerformersTable">
+                                <!-- Top performers populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="ranking-section">
+                            <h3>Bottom 5 Performers</h3>
+                            <div class="ranking-table" id="bottomPerformersTable">
+                                <!-- Bottom performers populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="methodology-section">
+                        <h3>Efficiency Calculation Methodology</h3>
+                        <p><strong>Performance Score = (Footfall Weight × 40%) + (Prescription Efficiency × 50%) + (Service Diversity × 10%)</strong></p>
+                        <div class="benchmarks">
+                            <h4>Performance Benchmarks:</h4>
+                            <ul>
+                                <li><strong>Excellent:</strong> > 17.0 (Top Tier Performance)</li>
+                                <li><strong>Good:</strong> 14.0 - 17.0 (Above Average Performance)</li>
+                                <li><strong>Average:</strong> 12.0 - 14.0 (Standard Performance)</li>
+                                <li><strong>Needs Improvement:</strong> < 12.0 (Requires Attention)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Referral Analysis Tab -->
+            <div class="tab-content" id="referrals">
+                <section class="referral-section">
+                    <h2 class="section-title">Referral Analysis (ESIC Hospitals)</h2>
+                    <div class="referral-stats">
+                        <div class="referral-card">
+                            <h3>Total Referrals</h3>
+                            <div class="stat-value">5,402</div>
+                            <p>Across all facilities</p>
+                        </div>
+                        <div class="referral-card">
+                            <h3>Success Rate</h3>
+                            <div class="stat-value">87.3%</div>
+                            <p>Successful referral completion</p>
+                        </div>
+                        <div class="referral-card">
+                            <h3>Average Response Time</h3>
+                            <div class="stat-value">2.4 hrs</div>
+                            <p>From referral to consultation</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Alerts & Notifications Tab -->
+            <div class="tab-content" id="alerts">
+                <section class="alerts-section">
+                    <h2 class="section-title">Alerts & Notifications</h2>
+                    <div class="alerts-grid" id="alertsGrid">
+                        <!-- Alerts populated by JavaScript -->
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Outreach Tab -->
+            <div class="tab-content" id="outreach">
+                <section class="outreach-section">
+                    <h2 class="section-title">5-Month Outreach Campaign Analytics</h2>
+                    <div class="outreach-stats">
+                        <div class="outreach-card">
+                            <h3>Total Camps Conducted</h3>
+                            <div class="stat-value">240</div>
+                            <p>April - August 2025</p>
+                        </div>
+                        <div class="outreach-card">
+                            <h3>Camp Footfall</h3>
+                            <div class="stat-value">39,910</div>
+                            <p>Total attendees</p>
+                        </div>
+                        <div class="outreach-card">
+                            <h3>New Registrations</h3>
+                            <div class="stat-value">30,797</div>
+                            <p>Through outreach</p>
+                        </div>
+                        <div class="outreach-card">
+                            <h3>OPD Consultations</h3>
+                            <div class="stat-value">73,044</div>
+                            <p>From camp referrals</p>
+                        </div>
+                    </div>
+                    
+                    <div class="outreach-search">
+                        <input type="text" class="form-control" id="outreachSearch" placeholder="Search by facility or month...">
+                    </div>
+                </section>
+            </div>
+            
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <div class="container">
+            <p>Copyright © DigiFacility Team – DPH_CoE</p>
+        </div>
+    </footer>
+    
+    <script src="app.js"></script>
+</body>
+</html>
